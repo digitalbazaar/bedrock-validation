@@ -1,6 +1,6 @@
 # bedrock-validation ChangeLog
 
-## 7.4.1 - 20xx-xx-xx
+## 7.4.1 - 2026-12-12
 
 ### Changed
 - Apply `errors.mask` by schema rather than by which error failed, to better
