@@ -1118,6 +1118,31 @@ describe('bedrock-validation', function() {
       const result = validateInstance({instance: presentation, schema});
       result.valid.should.be.true;
     });
+    for(const type of [
+      'VerifiablePresentation',
+      ['VerifiablePresentation'],
+      ['VerifiablePresentation', 'ExtraType']
+    ]) {
+      it(`should accept type ${JSON.stringify(type)}`, function() {
+        const instance = {...mock.presentations.valid, type};
+        const result = validateInstance({instance, schema});
+        result.valid.should.be.true;
+      });
+    }
+    for(const type of [
+      'OtherType',
+      ['OtherType'],
+      ['OtherType', 'VerifiablePresentation'],
+      [],
+      ['VerifiablePresentation', 123],
+      123
+    ]) {
+      it(`should reject type ${JSON.stringify(type)}`, function() {
+        const instance = {...mock.presentations.valid, type};
+        const result = validateInstance({instance, schema});
+        result.valid.should.be.false;
+      });
+    }
     it('should validate a presentation with an extend', function() {
       const presentation = {...mock.presentations.valid};
       const extend = {name: 'test'};
