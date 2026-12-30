@@ -26,16 +26,17 @@ const schema = {
     },
     id: idOrObjectWithId(),
     type: {
-      type: 'array',
-      minItems: 1,
-      // this first type must be VerifiablePresentation
-      items: [
-        {type: 'string', const: 'VerifiablePresentation'}
-      ],
-      // additional types must be strings
-      additionalItems: {
-        type: 'string'
-      }
+      anyOf: [
+        {type: 'string', const: 'VerifiablePresentation'},
+        {
+          type: 'array',
+          minItems: 1,
+          // the first type must be VerifiablePresentation
+          items: [{type: 'string', const: 'VerifiablePresentation'}],
+          // additional types must be strings
+          additionalItems: {type: 'string'}
+        }
+      ]
     },
     verifiableCredential: {
       anyOf: [
